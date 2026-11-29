@@ -21,7 +21,41 @@ export function setMuted(val) {
   }
 }
 
+function setPlaybackSession() {
+  try {
+    if ('audioSession' in navigator) {
+      navigator.audioSession.type = 'playback';
+    }
+  } catch {
+    // ignore unsupported audioSession
+  }
+}
+
+// Tiny silent WAV (0.1s, 8kHz mono 8-bit) used to switch iOS Safari into the media playback session
+const SILENT_WAV =
+  'data:audio/wav;base64,UklGRjIAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQ4AAACAgICAgICAgICAgICAgA==';
+
+let silentEl = null;
+let unlocked = false;
+
+function playSilentElement() {
+  try {
+    if (!silentEl) {
+      silentEl = new Audio(SILENT_WAV);
+      silentEl.loop = true;
+      silentEl.preload = 'auto';
+      silentEl.setAttribute('playsinline', '');
+      silentEl.volume = 0.01;
+    }
+    const p = silentEl.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  } catch {
+    // ignore
+  }
+}
+
 export function getAudioContext() {
+  setPlaybackSession();
   if (!audioCtx) {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (Ctx) {
@@ -33,6 +67,28 @@ export function getAudioContext() {
   }
   return audioCtx;
 }
+
+/**
+ * Unlocks audio on the first user gesture: playback audio session, silent
+ * HTMLAudioElement (media session on all iOS versions) and AudioContext.resume().
+ */
+function unlockAudio() {
+  setPlaybackSession();
+  playSilentElement();
+  getAudioContext();
+
+  if (audioCtx && audioCtx.state === 'running' && !unlocked) {
+    unlocked = true;
+    ['pointerdown', 'touchstart', 'click'].forEach((evt) =>
+      window.removeEventListener(evt, unlockAudio, true)
+    );
+  }
+}
+
+setPlaybackSession();
+['pointerdown', 'touchstart', 'click'].forEach((evt) =>
+  window.addEventListener(evt, unlockAudio, { capture: true, passive: true })
+);
 
 /**
  * Synthesizes a crisp, warm woodblock metronome click at a given AudioContext time.

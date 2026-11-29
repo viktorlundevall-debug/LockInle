@@ -15,7 +15,8 @@ import {
 } from './storage.js';
 import { isMuted, setMuted } from './audio.js';
 import { getScoreTier } from './utils.js';
-import { GAME_BY_ID, selectDailyLineup, selectPracticeLineup } from './rounds/registry.js';
+import { GAME_BY_ID, selectDailyLineup, selectPracticeLineup, SHARE_GLYPHS } from './rounds/registry.js';
+import { ICONS } from './icons.js';
 
 const stageEl = document.getElementById('stage');
 const progressEl = document.getElementById('progress-bar');
@@ -253,7 +254,7 @@ function runCurrentRound() {
       hardcore: session.hardcore,
     },
     (roundResult) => {
-      session.results[idx] = { id: gameDef.id, ...roundResult };
+      session.results[idx] = { ...roundResult, id: gameDef.id, icon: gameDef.icon };
       renderProgressBar();
 
       if (session.mode === 'daily' || session.mode === 'archive') {
@@ -282,6 +283,12 @@ function runCurrentRound() {
     },
     isLast
   );
+
+  // Swap any leading glyph in the round title for the game's vector icon
+  const titleEl = stageEl.querySelector('.round-title');
+  if (titleEl && !titleEl.querySelector('.game-icon')) {
+    titleEl.insertAdjacentHTML('afterbegin', `<span class="title-icon">${gameDef.icon}</span>`);
+  }
 }
 
 function renderSummary() {
@@ -306,7 +313,7 @@ function renderSummary() {
       return `
         <div class="breakdown-item">
           <div class="breakdown-left">
-            <span class="breakdown-icon">${r.icon}</span>
+            <span class="breakdown-icon">${GAME_BY_ID[r.id]?.icon || r.icon}</span>
             <div>
               <div class="breakdown-name">${r.name}${lockBadge}</div>
               <div class="breakdown-metric">${r.metric}</div>
@@ -320,9 +327,9 @@ function renderSummary() {
 
   const lockSummaryPill =
     lockedStreak >= 2
-      ? `<span class="benchmark-pill locked">🔒 ${lockedStreak}-round Lock-In Streak</span>`
+      ? `<span class="benchmark-pill locked">${ICONS.lock} ${lockedStreak}-round Lock-In Streak</span>`
       : lockedCount > 0
-      ? `<span class="benchmark-pill locked">🔒 ${lockedCount} Locked In (90+)</span>`
+      ? `<span class="benchmark-pill locked">${ICONS.lock} ${lockedCount} Locked In (90+)</span>`
       : '';
 
   const benchmarkHtml = `
@@ -358,7 +365,7 @@ function renderSummary() {
     const hcSuffix = session.hardcore ? ' (HARDCORE)' : '';
     const label = isPractice ? `LockInle Practice${hcSuffix}` : `LockInle #${session.puzzleNum}${hcSuffix}`;
     const line1 = `${label} — ${total}/500 🔒`;
-    const line2 = session.results.map((r) => `${r.icon} ${r.score}`).join(' | ');
+    const line2 = session.results.map((r) => `${SHARE_GLYPHS[r.id] || ''} ${r.score}`.trim()).join(' | ');
     const shareText = `${line1}\n${line2}`;
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -462,15 +469,15 @@ function openHelpModal() {
     `
       <p style="margin-top:0;">Every day at 00:00 UTC, <strong>5 challenges</strong> are drawn from a pool of <strong>9 perception &amp; focus tests</strong>. Score <strong>90+</strong> on a round to earn a <strong>LOCKED IN</strong> streak.</p>
       <ul style="padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem;">
-        <li><strong>🔢 Quantity:</strong> Estimate a brief scatter of dots.</li>
-        <li><strong>🎯 Centroid:</strong> Tap the geometric center of mass.</li>
-        <li><strong>📐 Angle:</strong> Drag a ray to construct the target angle.</li>
-        <li><strong>🥁 Rhythm:</strong> Hear 4 beats, count 3 silent, tap Beat 8.</li>
-        <li><strong>✂️ Proportion:</strong> Slice off the target percentage.</li>
-        <li><strong>🎵 Pitch Match:</strong> Match a target tone by ear.</li>
-        <li><strong>🧩 Flash Grid:</strong> Recall highlighted tiles on a 5×5 grid.</li>
-        <li><strong>⏱️ Stopwatch:</strong> Stop a darkened timer at the target second.</li>
-        <li><strong>🎨 Color Match:</strong> Recreate a flashed color with HSL sliders.</li>
+        <li><strong>${ICONS.quantity} Quantity:</strong> Estimate a brief scatter of dots.</li>
+        <li><strong>${ICONS.centroid} Centroid:</strong> Tap the geometric center of mass.</li>
+        <li><strong>${ICONS.angle} Angle:</strong> Drag a ray to construct the target angle.</li>
+        <li><strong>${ICONS.rhythm} Rhythm:</strong> Hear 4 beats, count 3 silent, tap Beat 8.</li>
+        <li><strong>${ICONS.proportion} Proportion:</strong> Slice off the target percentage.</li>
+        <li><strong>${ICONS.pitch} Pitch Match:</strong> Match a target tone by ear.</li>
+        <li><strong>${ICONS.flashgrid} Flash Grid:</strong> Recall highlighted tiles on a 5×5 grid.</li>
+        <li><strong>${ICONS.stopwatch} Stopwatch:</strong> Stop a darkened timer at the target second.</li>
+        <li><strong>${ICONS.color} Color Match:</strong> Recreate a flashed color with HSL sliders.</li>
       </ul>
       <p style="margin-bottom:0; color: var(--text-muted); font-size: 0.84rem;">
         Toggle <strong>Hardcore</strong> before starting for shorter flashes and tighter scoring tolerances.

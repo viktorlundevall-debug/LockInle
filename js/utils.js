@@ -1,3 +1,5 @@
+import { ICONS } from './icons.js';
+
 export function setupCanvas(canvas, width = 520, height = 340) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
   canvas.width = Math.round(width * dpr);
@@ -26,7 +28,7 @@ export function renderFeedbackBanner(score, detailText) {
   const isLockedIn = score >= 90;
   const headline = getTierHeadline(score);
   const badgeHtml = isLockedIn
-    ? `<span class="locked-in-badge">🔒 LOCKED IN</span>`
+    ? `<span class="locked-in-badge">${ICONS.lock} LOCKED IN</span>`
     : `<div class="feedback-headline">${headline}</div>`;
 
   return `

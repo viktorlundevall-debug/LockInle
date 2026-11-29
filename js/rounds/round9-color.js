@@ -39,7 +39,7 @@ export function renderRound9(container, rng, options, onComplete, onNext, isLast
     <div class="card">
       <div class="round-header">
         <div class="round-kicker">Round ${roundIndex + 1} of ${totalRounds} · Color Memory${hardcore ? ' · HARDCORE' : ''}</div>
-        <h2 class="round-title">🎨 Match the Color</h2>
+        <h2 class="round-title">Match the Color</h2>
         <p class="round-instruction">Study the swatch for ${previewLabel} seconds, then recreate it from memory.</p>
       </div>
 

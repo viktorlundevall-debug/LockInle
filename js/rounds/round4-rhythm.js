@@ -19,7 +19,7 @@ export function renderRound4(container, rng, options, onComplete, onNext, isLast
     <div class="card">
       <div class="round-header">
         <div class="round-kicker">Round ${roundIndex + 1} of ${totalRounds} · Internal Clock${hardcore ? ' · HARDCORE' : ''}</div>
-        <h2 class="round-title">🥁 Keep the Beat (${bpm} BPM)</h2>
+        <h2 class="round-title">Keep the Beat (${bpm} BPM)</h2>
         <p class="round-instruction">Hear 4 clicks, count 3 silent beats internally, then tap on <strong>Beat 8</strong>.</p>
       </div>
 
@@ -83,7 +83,7 @@ export function renderRound4(container, rng, options, onComplete, onNext, isLast
     const { ctx } = setupCanvas(canvas, W, H);
 
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#FAF9F6';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, W, H);
 
     const padL = 32;
@@ -94,7 +94,7 @@ export function renderRound4(container, rng, options, onComplete, onNext, isLast
     ctx.beginPath();
     ctx.moveTo(padL, lineY);
     ctx.lineTo(W - padR, lineY);
-    ctx.strokeStyle = '#C9C7BF';
+    ctx.strokeStyle = '#3F3F46';
     ctx.lineWidth = 2;
     ctx.stroke();
 
@@ -105,10 +105,10 @@ export function renderRound4(container, rng, options, onComplete, onNext, isLast
 
       ctx.beginPath();
       ctx.arc(x, lineY, isTarget ? 7 : 5, 0, Math.PI * 2);
-      ctx.fillStyle = isTarget ? '#059669' : isAudible ? '#1A1A1A' : '#C9C7BF';
+      ctx.fillStyle = isTarget ? '#10B981' : isAudible ? '#F5F5F5' : '#52525B';
       ctx.fill();
 
-      ctx.fillStyle = isTarget ? '#059669' : '#6B6A65';
+      ctx.fillStyle = isTarget ? '#10B981' : '#A1A1AA';
       ctx.font = isTarget ? '700 12px ui-monospace, monospace' : '600 11px ui-monospace, monospace';
       ctx.textAlign = 'center';
       ctx.fillText(isTarget ? '8 (Target)' : `${i + 1}`, x, lineY + 24);

@@ -26,7 +26,7 @@ export function renderRound8(container, rng, options, onComplete, onNext, isLast
     <div class="card">
       <div class="round-header">
         <div class="round-kicker">Round ${roundIndex + 1} of ${totalRounds} · Time Perception${hardcore ? ' · HARDCORE' : ''}</div>
-        <h2 class="round-title">⏱️ Lock In ${targetSec.toFixed(1)} Seconds</h2>
+        <h2 class="round-title">Lock In ${targetSec.toFixed(1)} Seconds</h2>
         <p class="round-instruction">The clock is visible for the first ${visibleLabel}s, then goes dark. Stop it at ${targetSec.toFixed(1)}s.</p>
       </div>
 

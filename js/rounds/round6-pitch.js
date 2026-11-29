@@ -42,13 +42,13 @@ export function renderRound6(container, rng, options, onComplete, onNext, isLast
     <div class="card">
       <div class="round-header">
         <div class="round-kicker">Round ${roundIndex + 1} of ${totalRounds} · Pitch Match${hardcore ? ' · HARDCORE' : ''}</div>
-        <h2 class="round-title">🎵 Match the Tone</h2>
+        <h2 class="round-title">Match the Tone</h2>
         <p class="round-instruction">Listen to the target pitch, then tune the slider to match it by ear.</p>
       </div>
 
       <div class="pitch-stage">
         <button id="r6-hear-target" class="btn-secondary" style="width: auto; padding: 10px 20px;">
-          🔊 Play Target Tone
+          Play Target Tone
         </button>
         <div id="r6-replay-note" style="font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono);">
           Replays left: ${replaysLeft}
@@ -126,7 +126,7 @@ export function renderRound6(container, rng, options, onComplete, onNext, isLast
       slider.disabled = false;
       previewBtn.disabled = false;
       submitBtn.disabled = false;
-      hearBtn.textContent = '🔊 Hear Target Again';
+      hearBtn.textContent = 'Hear Target Again';
     } else {
       replaysLeft--;
     }

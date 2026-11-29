@@ -25,7 +25,7 @@ export function renderRound7(container, rng, options, onComplete, onNext, isLast
     <div class="card">
       <div class="round-header">
         <div class="round-kicker">Round ${roundIndex + 1} of ${totalRounds} · Pattern Memory${hardcore ? ' · HARDCORE' : ''}</div>
-        <h2 class="round-title">🧩 Flash Grid</h2>
+        <h2 class="round-title">Flash Grid</h2>
         <p class="round-instruction">Memorize the ${targetCount} highlighted tiles in ${flashLabel} seconds, then recreate the pattern.</p>
       </div>
 

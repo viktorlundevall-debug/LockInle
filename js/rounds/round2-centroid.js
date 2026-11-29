@@ -107,7 +107,7 @@ export function renderRound2(container, rng, options, onComplete, onNext, isLast
     <div class="card">
       <div class="round-header">
         <div class="round-kicker">Round ${roundIndex + 1} of ${totalRounds} · Spatial Center${hardcore ? ' · HARDCORE' : ''}</div>
-        <h2 class="round-title">🎯 Find the Center of Mass</h2>
+        <h2 class="round-title">Find the Center of Mass</h2>
         <p class="round-instruction">Tap or click inside the shape where you think its exact centroid lies.</p>
       </div>
 
@@ -131,7 +131,7 @@ export function renderRound2(container, rng, options, onComplete, onNext, isLast
 
   function drawShape(userPt = null, showTruth = false) {
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#FAF9F6';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, W, H);
 
     ctx.beginPath();
@@ -140,10 +140,10 @@ export function renderRound2(container, rng, options, onComplete, onNext, isLast
       else ctx.lineTo(p.x, p.y);
     });
     ctx.closePath();
-    ctx.fillStyle = '#EAE7DF';
+    ctx.fillStyle = '#1A1A1A';
     ctx.fill();
     ctx.lineWidth = 2.5;
-    ctx.strokeStyle = '#1A1A1A';
+    ctx.strokeStyle = '#F5F5F5';
     ctx.stroke();
 
     if (showTruth && userPt) {
@@ -155,21 +155,21 @@ export function renderRound2(container, rng, options, onComplete, onNext, isLast
       ctx.moveTo(userPt.x, userPt.y);
       ctx.lineTo(c.x, c.y);
       ctx.lineWidth = 2;
-      ctx.strokeStyle = '#6B6A65';
+      ctx.strokeStyle = '#A1A1AA';
       ctx.stroke();
       ctx.restore();
 
       ctx.beginPath();
       ctx.arc(c.x, c.y, 12, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(5, 150, 105, 0.18)';
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
       ctx.fill();
       ctx.lineWidth = 2;
-      ctx.strokeStyle = '#059669';
+      ctx.strokeStyle = '#10B981';
       ctx.stroke();
 
       ctx.beginPath();
       ctx.arc(c.x, c.y, 4.5, 0, Math.PI * 2);
-      ctx.fillStyle = '#059669';
+      ctx.fillStyle = '#10B981';
       ctx.fill();
 
       const s = 8;
@@ -179,12 +179,12 @@ export function renderRound2(container, rng, options, onComplete, onNext, isLast
       ctx.moveTo(userPt.x, userPt.y - s);
       ctx.lineTo(userPt.x, userPt.y + s);
       ctx.lineWidth = 2.5;
-      ctx.strokeStyle = '#1A1A1A';
+      ctx.strokeStyle = '#F5F5F5';
       ctx.stroke();
 
       ctx.beginPath();
       ctx.arc(userPt.x, userPt.y, 3, 0, Math.PI * 2);
-      ctx.fillStyle = '#1A1A1A';
+      ctx.fillStyle = '#F5F5F5';
       ctx.fill();
     }
   }

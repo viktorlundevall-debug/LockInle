@@ -26,7 +26,7 @@ export function renderRound3(container, rng, options, onComplete, onNext, isLast
     <div class="card">
       <div class="round-header">
         <div class="round-kicker">Round ${roundIndex + 1} of ${totalRounds} · Angle${hardcore ? ' · HARDCORE' : ''}</div>
-        <h2 class="round-title">📐 Construct a ${targetDeg}° Angle</h2>
+        <h2 class="round-title">Construct a ${targetDeg}° Angle</h2>
         <p class="round-instruction">Drag the ray to match the target angle. No protractor numbers allowed.</p>
       </div>
 
@@ -50,7 +50,7 @@ export function renderRound3(container, rng, options, onComplete, onNext, isLast
 
   function draw(showTruth = false) {
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#FAF9F6';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, W, H);
 
     const userRad = (userDeg * Math.PI) / 180;
@@ -59,7 +59,7 @@ export function renderRound3(container, rng, options, onComplete, onNext, isLast
     ctx.beginPath();
     ctx.moveTo(ORIGIN.x - RAY_LEN, ORIGIN.y);
     ctx.lineTo(ORIGIN.x + RAY_LEN, ORIGIN.y);
-    ctx.strokeStyle = '#E5E5E0';
+    ctx.strokeStyle = '#262626';
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
@@ -67,19 +67,19 @@ export function renderRound3(container, rng, options, onComplete, onNext, isLast
     ctx.moveTo(ORIGIN.x, ORIGIN.y);
     ctx.arc(ORIGIN.x, ORIGIN.y, 74, 0, -userRad, true);
     ctx.closePath();
-    ctx.fillStyle = 'rgba(26, 26, 26, 0.08)';
+    ctx.fillStyle = 'rgba(245, 245, 245, 0.1)';
     ctx.fill();
 
     ctx.beginPath();
     ctx.arc(ORIGIN.x, ORIGIN.y, 74, 0, -userRad, true);
-    ctx.strokeStyle = '#1A1A1A';
+    ctx.strokeStyle = '#F5F5F5';
     ctx.lineWidth = 2;
     ctx.stroke();
 
     if (showTruth) {
       ctx.beginPath();
       ctx.arc(ORIGIN.x, ORIGIN.y, 96, 0, -targetRad, true);
-      ctx.strokeStyle = '#059669';
+      ctx.strokeStyle = '#10B981';
       ctx.lineWidth = 3;
       ctx.stroke();
 
@@ -90,7 +90,7 @@ export function renderRound3(container, rng, options, onComplete, onNext, isLast
       ctx.beginPath();
       ctx.moveTo(ORIGIN.x, ORIGIN.y);
       ctx.lineTo(tx, ty);
-      ctx.strokeStyle = '#059669';
+      ctx.strokeStyle = '#10B981';
       ctx.lineWidth = 2.5;
       ctx.stroke();
       ctx.restore();
@@ -99,7 +99,7 @@ export function renderRound3(container, rng, options, onComplete, onNext, isLast
     ctx.beginPath();
     ctx.moveTo(ORIGIN.x, ORIGIN.y);
     ctx.lineTo(ORIGIN.x + RAY_LEN, ORIGIN.y);
-    ctx.strokeStyle = '#1A1A1A';
+    ctx.strokeStyle = '#F5F5F5';
     ctx.lineWidth = 3;
     ctx.lineCap = 'round';
     ctx.stroke();
@@ -109,7 +109,7 @@ export function renderRound3(container, rng, options, onComplete, onNext, isLast
     ctx.beginPath();
     ctx.moveTo(ORIGIN.x, ORIGIN.y);
     ctx.lineTo(ux, uy);
-    ctx.strokeStyle = '#1A1A1A';
+    ctx.strokeStyle = '#F5F5F5';
     ctx.lineWidth = 3;
     ctx.lineCap = 'round';
     ctx.stroke();
@@ -117,16 +117,16 @@ export function renderRound3(container, rng, options, onComplete, onNext, isLast
     if (!showTruth) {
       ctx.beginPath();
       ctx.arc(ux, uy, 10, 0, Math.PI * 2);
-      ctx.fillStyle = '#FFFFFF';
+      ctx.fillStyle = '#111111';
       ctx.fill();
       ctx.lineWidth = 2.5;
-      ctx.strokeStyle = '#1A1A1A';
+      ctx.strokeStyle = '#F5F5F5';
       ctx.stroke();
     }
 
     ctx.beginPath();
     ctx.arc(ORIGIN.x, ORIGIN.y, 5, 0, Math.PI * 2);
-    ctx.fillStyle = '#1A1A1A';
+    ctx.fillStyle = '#F5F5F5';
     ctx.fill();
   }
 

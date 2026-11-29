@@ -55,7 +55,7 @@ export function renderRound1(container, rng, options, onComplete, onNext, isLast
     <div class="card">
       <div class="round-header">
         <div class="round-kicker">Round ${roundIndex + 1} of ${totalRounds} · Quantity${hardcore ? ' · HARDCORE' : ''}</div>
-        <h2 class="round-title">🔢 Estimate the Dots</h2>
+        <h2 class="round-title">Estimate the Dots</h2>
         <p class="round-instruction">Watch carefully—the dots will appear for ${flashLabel} seconds, then vanish.</p>
       </div>
 
@@ -105,14 +105,14 @@ export function renderRound1(container, rng, options, onComplete, onNext, isLast
 
   function drawDots(visibleCount = dots.length) {
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#FAF9F6';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, W, H);
 
     for (let i = 0; i < visibleCount; i++) {
       const d = dots[i];
       ctx.beginPath();
       ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-      ctx.fillStyle = '#1A1A1A';
+      ctx.fillStyle = '#F5F5F5';
       ctx.fill();
     }
   }
@@ -142,7 +142,7 @@ export function renderRound1(container, rng, options, onComplete, onNext, isLast
       } else {
         timerBar.style.transform = 'scaleX(0)';
         ctx.clearRect(0, 0, W, H);
-        ctx.fillStyle = '#FAF9F6';
+        ctx.fillStyle = '#000000';
         ctx.fillRect(0, 0, W, H);
 
         controls.style.opacity = '1';
@@ -175,11 +175,11 @@ export function renderRound1(container, rng, options, onComplete, onNext, isLast
       const count = Math.round(p * dots.length);
       drawDots(count);
 
-      ctx.fillStyle = 'rgba(26, 26, 26, 0.88)';
+      ctx.fillStyle = 'rgba(245, 245, 245, 0.92)';
       ctx.beginPath();
       ctx.roundRect(W - 92, 12, 80, 32, 8);
       ctx.fill();
-      ctx.fillStyle = '#FFFFFF';
+      ctx.fillStyle = '#000000';
       ctx.font = '700 15px ui-monospace, monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';

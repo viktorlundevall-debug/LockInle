@@ -29,7 +29,7 @@ export function renderRound5(container, rng, options, onComplete, onNext, isLast
     <div class="card">
       <div class="round-header">
         <div class="round-kicker">Round ${roundIndex + 1} of ${totalRounds} · Proportion${hardcore ? ' · HARDCORE' : ''}</div>
-        <h2 class="round-title">✂️ Slice Off ${targetPct}% (from the left)</h2>
+        <h2 class="round-title">Slice Off ${targetPct}% (from the left)</h2>
         <p class="round-instruction">Drag the vertical slicer across the bar, then press Cut.</p>
       </div>
 
@@ -38,7 +38,7 @@ export function renderRound5(container, rng, options, onComplete, onNext, isLast
       </div>
 
       <div id="r5-controls" class="controls-stack">
-        <button id="r5-submit" class="btn-primary">✂️ Cut Here</button>
+        <button id="r5-submit" class="btn-primary">Cut Here</button>
       </div>
 
       <div id="r5-reveal" class="controls-stack" style="display: none;"></div>
@@ -53,25 +53,25 @@ export function renderRound5(container, rng, options, onComplete, onNext, isLast
 
   function draw(splitGap = 0, showTruth = false) {
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#FAF9F6';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, W, H);
 
     const cutPx = BAR_W * cutRatio;
 
     if (!showTruth) {
-      ctx.fillStyle = '#EAE7DF';
+      ctx.fillStyle = '#1A1A1A';
       ctx.beginPath();
       ctx.roundRect(BAR_X, BAR_Y, BAR_W, BAR_H, 10);
       ctx.fill();
       ctx.lineWidth = 2.5;
-      ctx.strokeStyle = '#1A1A1A';
+      ctx.strokeStyle = '#F5F5F5';
       ctx.stroke();
 
       ctx.save();
       ctx.beginPath();
       ctx.roundRect(BAR_X, BAR_Y, BAR_W, BAR_H, 10);
       ctx.clip();
-      ctx.fillStyle = 'rgba(26, 26, 26, 0.1)';
+      ctx.fillStyle = 'rgba(245, 245, 245, 0.14)';
       ctx.fillRect(BAR_X, BAR_Y, cutPx, BAR_H);
       ctx.restore();
 
@@ -81,31 +81,31 @@ export function renderRound5(container, rng, options, onComplete, onNext, isLast
       ctx.beginPath();
       ctx.moveTo(sx, BAR_Y - 22);
       ctx.lineTo(sx, BAR_Y + BAR_H + 22);
-      ctx.strokeStyle = '#E11D48';
+      ctx.strokeStyle = '#F43F5E';
       ctx.lineWidth = 2.5;
       ctx.stroke();
       ctx.restore();
 
       ctx.beginPath();
       ctx.arc(sx, BAR_Y - 22, 7, 0, Math.PI * 2);
-      ctx.fillStyle = '#E11D48';
+      ctx.fillStyle = '#F43F5E';
       ctx.fill();
     } else {
       const leftX = BAR_X - splitGap;
       const rightX = BAR_X + cutPx + splitGap;
       const rightW = BAR_W - cutPx;
 
-      ctx.fillStyle = '#1A1A1A';
+      ctx.fillStyle = '#F5F5F5';
       ctx.beginPath();
       ctx.roundRect(leftX, BAR_Y, cutPx, BAR_H, [10, 2, 2, 10]);
       ctx.fill();
 
-      ctx.fillStyle = '#EAE7DF';
+      ctx.fillStyle = '#1A1A1A';
       ctx.beginPath();
       ctx.roundRect(rightX, BAR_Y, rightW, BAR_H, [2, 10, 10, 2]);
       ctx.fill();
       ctx.lineWidth = 2;
-      ctx.strokeStyle = '#1A1A1A';
+      ctx.strokeStyle = '#F5F5F5';
       ctx.stroke();
 
       const userPct = Math.round(cutRatio * 1000) / 10;
@@ -116,11 +116,11 @@ export function renderRound5(container, rng, options, onComplete, onNext, isLast
       ctx.textBaseline = 'middle';
 
       if (cutPx >= 48) {
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillStyle = '#000000';
         ctx.fillText(`${userPct}%`, leftX + cutPx / 2, BAR_Y + BAR_H / 2);
       }
       if (rightW >= 48) {
-        ctx.fillStyle = '#1A1A1A';
+        ctx.fillStyle = '#F5F5F5';
         ctx.fillText(`${remPct}%`, rightX + rightW / 2, BAR_Y + BAR_H / 2);
       }
 
@@ -130,12 +130,12 @@ export function renderRound5(container, rng, options, onComplete, onNext, isLast
       ctx.beginPath();
       ctx.moveTo(targetX, BAR_Y - 24);
       ctx.lineTo(targetX, BAR_Y + BAR_H + 24);
-      ctx.strokeStyle = '#059669';
+      ctx.strokeStyle = '#10B981';
       ctx.lineWidth = 2.5;
       ctx.stroke();
       ctx.restore();
 
-      ctx.fillStyle = '#059669';
+      ctx.fillStyle = '#10B981';
       ctx.font = '700 12px ui-monospace, monospace';
       ctx.textAlign = 'center';
       ctx.fillText(`Target ${targetPct}%`, targetX, BAR_Y - 34);

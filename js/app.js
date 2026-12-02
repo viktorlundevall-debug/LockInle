@@ -426,14 +426,17 @@ function loadDatePuzzle(dateStr, mode = 'daily') {
 
   const inProg = getInProgress(dateStr);
   if (inProg && Array.isArray(inProg.results)) {
-    session.hardcore = Boolean(inProg.hardcore);
-    session.lineup = Array.isArray(inProg.roundIds)
+    const mapped = Array.isArray(inProg.roundIds)
       ? inProg.roundIds.map((id) => GAME_BY_ID[id]).filter(Boolean)
-      : selectDailyLineup(dateStr);
-    session.results = inProg.results;
-    session.currentRound = inProg.currentRound || inProg.results.length;
-    runCurrentRound();
-    return;
+      : [];
+    if (mapped.length === 5) {
+      session.hardcore = Boolean(inProg.hardcore);
+      session.lineup = mapped;
+      session.results = inProg.results;
+      session.currentRound = inProg.currentRound || inProg.results.length;
+      runCurrentRound();
+      return;
+    }
   }
 
   session.hardcore = false;
@@ -469,13 +472,13 @@ function openHelpModal() {
     `
       <p style="margin-top:0;">Every day at 00:00 UTC, <strong>5 challenges</strong> are drawn from a pool of <strong>9 perception &amp; focus tests</strong>. Score <strong>90+</strong> on a round to earn a <strong>LOCKED IN</strong> streak.</p>
       <ul style="padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem;">
-        <li><strong>${ICONS.quantity} Quantity:</strong> Estimate a brief scatter of dots.</li>
-        <li><strong>${ICONS.centroid} Centroid:</strong> Tap the geometric center of mass.</li>
-        <li><strong>${ICONS.angle} Angle:</strong> Drag a ray to construct the target angle.</li>
-        <li><strong>${ICONS.rhythm} Rhythm:</strong> Hear 4 beats, count 3 silent, tap Beat 8.</li>
-        <li><strong>${ICONS.proportion} Proportion:</strong> Slice off the target percentage.</li>
+        <li><strong>${ICONS.parallel} Parallel Line:</strong> Rotate a line to match the reference angle.</li>
+        <li><strong>${ICONS.area} Equal Area:</strong> Resize a shape to match the other's area.</li>
+        <li><strong>${ICONS.freecircle} Freehand Circle:</strong> Draw a smooth, closed circle in one stroke.</li>
+        <li><strong>${ICONS.circlecenter} Circle Center:</strong> Tap the exact geometric center of a circle.</li>
+        <li><strong>${ICONS.tunnel} Tunnel Speed:</strong> Lock in when a hidden target crosses the exit.</li>
+        <li><strong>${ICONS.balance} Balance Point:</strong> Place the wedge at the beam's center of mass.</li>
         <li><strong>${ICONS.pitch} Pitch Match:</strong> Match a target tone by ear.</li>
-        <li><strong>${ICONS.flashgrid} Flash Grid:</strong> Recall highlighted tiles on a 5×5 grid.</li>
         <li><strong>${ICONS.stopwatch} Stopwatch:</strong> Stop a darkened timer at the target second.</li>
         <li><strong>${ICONS.color} Color Match:</strong> Recreate a flashed color with HSL sliders.</li>
       </ul>
